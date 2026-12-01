@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T06:27:52.948244Z",
+  "_captured_run_id": "r_a81bf941190b4c9b82044dffc5720394",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set RESULT.CLIENTS has 30 observations and 7 variables.",
+    "NOTE: The data set RESULT.COMMANDES has 57 observations and 8 variables.",
+    "NOTE: There were 57 observations read from the data set RESULT.CLIENTS_COMMANNDES.",
+    "NOTE: The data set RESULT.CLIENTS_COMMANNDES has 57 observations and 20 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

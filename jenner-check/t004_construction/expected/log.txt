@@ -1,0 +1,149 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          OPTIONS VALIDVARNAME = V7;
+NOTE: Option VALIDVARNAME changed to V7.
+4          LIBNAME RESULT ".";
+NOTE: Library RESULT assigned path=..
+5
+6          DATA RESULT.CLIENTS;
+7          	LENGTH NUM_CLIENT $9. ACTIF 3 DATE_CREATION_COMPTE 8 A_ETE_PARRAINE $3. GENRE $5. DATE_NAISSANCE 8 INSCRIT_NL 3;
+8          	FORMAT NUM_CLIENT $9. ACTIF 3. DATE_CREATION_COMPTE DDMMYY10. A_ETE_PARRAINE $3. GENRE $5. DATE_NAISSANCE DDMMYY10. INSCRIT_NL 3.;
+9          	INFILE DATALINES DLM=";" DSD MISSOVER FIRSTOBS=2;
+10         	INFORMAT DATE_CREATION_COMPTE DATE_NAISSANCE DDMMYY10.;
+11         	INPUT NUM_CLIENT $ ACTIF  DATE_CREATION_COMPTE A_ETE_PARRAINE $ GENRE $ DATE_NAISSANCE  INSCRIT_NL ;
+12         	LABEL
+13         			NUM_CLIENT ="Numéro client"
+14         			ACTIF      ="Client actif"
+15         			DATE_CREATION_COMPTE = "Date de création de compte"
+16         			GENRE = "Genre"
+17         			A_ETE_PARRAINE = "A été parrainé"
+18         			DATE_NAISSANCE = "Date de naissance"
+19         			INSCRIT_NL = "Inscrit Newsletter";
+20         DATALINES;
+52         ;
+53         RUN;
+NOTE: DATA RESULT.CLIENTS
+
+NOTE: Processing inline DATALINES (31 lines)
+
+NOTE: The data set RESULT.CLIENTS has 30 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55         DATA RESULT.COMMANDES;
+56         	LENGTH NUM_CLIENT $9. NUMERO_COMMANDE $6.  DATE 8         MONTANT_DES_PRODUITS  REMISE_SUR_PRODUITS  MONTANT_LIVRAISON  REMISE_SUR_LIVRAISON  MONTANT_TOTAL_PAYE 5;
+57         	FORMAT NUM_CLIENT $9. NUMERO_COMMANDE $6.  DATE DDMMYY10. MONTANT_DES_PRODUITS  REMISE_SUR_PRODUITS  MONTANT_LIVRAISON  REMISE_SUR_LIVRAISON  MONTANT_TOTAL_PAYE 5.2;
+58         	INFILE DATALINES DLM=";" DSD MISSOVER FIRSTOBS=2;
+59         	INFORMAT DATE DDMMYY10.;
+60         	INPUT NUM_CLIENT $ NUMERO_COMMANDE DATE MONTANT_DES_PRODUITS REMISE_SUR_PRODUITS  MONTANT_LIVRAISON  REMISE_SUR_LIVRAISON  MONTANT_TOTAL_PAYE;
+61
+62         	LABEL
+63         		 NUM_CLIENT           = "Numéro client"
+64         		 NUMERO_COMMANDE      = "Numéro de commande"
+65         		 DATE                 = "Date d'achat"
+66         		 MONTANT_DES_PRODUITS = "Montants des achats"
+67         		 REMISE_SUR_PRODUITS  = "Montant des remises sur le montant des achats"
+68         		 MONTANT_LIVRAISON    = "Montant de la livraison"
+69         	     REMISE_SUR_LIVRAISON = "Remise sur la livraison"
+70                  MONTANT_TOTAL_PAYE   = "Montant total payé";
+71         DATALINES;
+130        ;
+131        RUN;
+NOTE: DATA RESULT.COMMANDES
+
+NOTE: Processing inline DATALINES (58 lines)
+
+NOTE: The data set RESULT.COMMANDES has 57 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+132
+133
+134        /* Jointure des deux bases de données */
+135
+136        PROC SORT DATA=RESULT.CLIENTS; BY NUM_CLIENT;RUN;
+NOTE: PROC SORT data=RESULT.CLIENTS
+
+NOTE: There were 30 observations read from the data set RESULT.CLIENTS.
+NOTE: The data set RESULT.CLIENTS has 30 observations and 7 variables.
+NOTE: PROC SORT statement used.
+137        PROC SORT DATA=RESULT.COMMANDES; BY NUM_CLIENT;RUN;
+NOTE: PROC SORT data=RESULT.COMMANDES
+
+NOTE: There were 57 observations read from the data set RESULT.COMMANDES.
+NOTE: The data set RESULT.COMMANDES has 57 observations and 8 variables.
+NOTE: PROC SORT statement used.
+138
+139        DATA RESULT.CLIENTS_COMMANNDES;
+140        	MERGE   RESULT.CLIENTS   (IN=inCLIENTS)
+141        			RESULT.COMMANDES (IN=inCOMMANDES);
+142        	BY NUM_CLIENT;
+143        	IF inCLIENTS & inCOMMANDES;
+144        RUN;
+NOTE: DATA RESULT.CLIENTS_COMMANNDES
+
+
+NOTE: There were 30 observations read from the data set RESULT.CLIENTS.
+NOTE: There were 57 observations read from the data set RESULT.COMMANDES.
+NOTE: The data set RESULT.CLIENTS_COMMANNDES has 57 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+145
+146        DATA RESULT.CLIENTS_COMMANNDES;
+147        	SET RESULT.CLIENTS_COMMANNDES;
+148
+149        	ATTRIB AGE                     LENGTH=3     FORMAT=3.;
+150        	ATTRIB TRANCHE_AGE             LENGTH=$18.  FORMAT=$18.;
+151        	ATTRIB TRANCHE_ANCIENNETE      LENGTH=$18.  FORMAT=$18.;
+152        	ATTRIB MOIS_INSCRIPTION        LENGTH=3     FORMAT=3.;
+153        	ATTRIB ANCIENNETE              LENGTH=3     FORMAT=3.;
+154        	ATTRIB MOIS_COMMANDES          LENGTH=7     FORMAT=MONYY7.;
+155
+156
+157        	/* Age du client */
+158        	AGE = INTCK("YEAR",DATE_NAISSANCE, "01JAN2023"d);
+159
+160        	/* Tranche d'âge */
+161        	IF          AGE < 25 AND AGE NE . THEN TRANCHE_AGE = "Moins de 25 ans";
+162        	ELSE IF 25<=AGE < 35 AND AGE NE . THEN TRANCHE_AGE = "Entre 25 et 35 ans";
+163        	ELSE IF 35<=AGE < 45 AND AGE NE . THEN TRANCHE_AGE = "Entre 35 et 45 ans";
+164        	ELSE IF 45<=AGE < 55 AND AGE NE . THEN TRANCHE_AGE = "Entre 45 et 55 ans";
+165        	ELSE IF 55<=AGE < 65 AND AGE NE . THEN TRANCHE_AGE = "Entre 55 et 65 ans";
+166        	ELSE IF 65<=AGE < 75 AND AGE NE . THEN TRANCHE_AGE = "Entre 65 et 75 ans";
+167        	ELSE IF    AGE >= 75 AND AGE NE . THEN TRANCHE_AGE = "Supérieur à 75 ans";
+168        	ELSE 					               TRANCHE_AGE = "Inconnu";
+169
+170        	/* Mois d'inscription */
+171        	MOIS_INSCRIPTION = MONTH(DATE_CREATION_COMPTE);
+172
+173        	/* Ancienneté du client */
+174        	IF ACTIF = 1 THEN
+175        		ANCIENNETE  = INTCK("YEAR",DATE_CREATION_COMPTE, "01JAN2023"d);
+176        	ELSE ANCIENNETE = 99;
+177
+178        	/* Tranche d'ancienneté */
+179        	IF        ANCIENNETE <= 2   THEN TRANCHE_ANCIENNETE = "2 ans";
+180        	ELSE IF 2<ANCIENNETE <= 5   THEN TRANCHE_ANCIENNETE = "Entre 2 et 5 ans";
+181        	ELSE IF 5<ANCIENNETE <= 10  THEN TRANCHE_ANCIENNETE = "Entre 5 et 10 ans";
+182        	ELSE 	                         TRANCHE_ANCIENNETE = "Non actif";
+183
+184        	/* Mois de commandes */
+185        	MOIS_COMMANDES   = DATE;
+186        RUN;
+NOTE: DATA RESULT.CLIENTS_COMMANNDES
+
+
+NOTE: There were 57 observations read from the data set RESULT.CLIENTS_COMMANNDES.
+NOTE: The data set RESULT.CLIENTS_COMMANNDES has 57 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+187
+188        PROC FREQ DATA=RESULT.CLIENTS_COMMANNDES;
+189        	TABLE AGE ANCIENNETE TRANCHE_AGE ANCIENNETE TRANCHE_ANCIENNETE ;
+190        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

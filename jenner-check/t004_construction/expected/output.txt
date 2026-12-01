@@ -1,0 +1,56 @@
+                                                   The Jenner System               06:27 Tuesday, December 1, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                               Cumulative    Cumulative
+                              AGE    Frequency    Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              14             2      3.57            2         3.57
+                              15             2      3.57            4         7.14
+                              41             1      1.79            5         8.93
+                              45             2      3.57            7        12.50
+                              46             1      1.79            8        14.29
+                              47             1      1.79            9        16.07
+                              48             2      3.57           11        19.64
+                              50             9     16.07           20        35.71
+                              52             4      7.14           24        42.86
+                              53             4      7.14           28        50.00
+                              54             5      8.93           33        58.93
+                              61             5      8.93           38        67.86
+                              62             4      7.14           42        75.00
+                              66             1      1.79           43        76.79
+                              67             2      3.57           45        80.36
+                              71             1      1.79           46        82.14
+                              79             5      8.93           51        91.07
+                              80             5      8.93           56       100.00
+
+                                                 Frequency Missing = 1
+
+                                                                  Cumulative    Cumulative
+                          ANCIENNETE    Frequency    Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          7                    56     98.25           56        98.25
+                          99                    1      1.75           57       100.00
+
+                                                                      Cumulative    Cumulative
+                      TRANCHE_AGE           Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Entre 35 et 45 ans            1      1.75            1         1.75
+                      Entre 45 et 55 ans           28     49.12           29        50.88
+                      Entre 55 et 65 ans            9     15.79           38        66.67
+                      Entre 65 et 75 ans            4      7.02           42        73.68
+                      Inconnu                       1      1.75           43        75.44
+                      Moins de 25 ans               4      7.02           47        82.46
+                      Supérieur à 75 a             10     17.54           57       100.00
+
+                                                                  Cumulative    Cumulative
+                          ANCIENNETE    Frequency    Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          7                    56     98.25           56        98.25
+                          99                    1      1.75           57       100.00
+
+                                                                      Cumulative    Cumulative
+                      TRANCHE_ANCIENNETE    Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Entre 5 et 10 ans            56     98.25           56        98.25
+                      Non actif                     1      1.75           57       100.00

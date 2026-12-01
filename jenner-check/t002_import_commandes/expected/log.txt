@@ -1,0 +1,100 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          OPTIONS VALIDVARNAME = V7;
+NOTE: Option VALIDVARNAME changed to V7.
+4          LIBNAME RESULT ".";
+NOTE: Library RESULT assigned path=..
+5
+6
+7          /* Import de la base de données commandes (rows inlined from commandes.csv) */
+8          DATA RESULT.COMMANDES;
+9          	LENGTH NUM_CLIENT $9. NUMERO_COMMANDE $6.  DATE 8         MONTANT_DES_PRODUITS  REMISE_SUR_PRODUITS  MONTANT_LIVRAISON  REMISE_SUR_LIVRAISON  MONTANT_TOTAL_PAYE 5;
+10         	FORMAT NUM_CLIENT $9. NUMERO_COMMANDE $6.  DATE DDMMYY10. MONTANT_DES_PRODUITS  REMISE_SUR_PRODUITS  MONTANT_LIVRAISON  REMISE_SUR_LIVRAISON  MONTANT_TOTAL_PAYE 5.2;
+11         	INFILE DATALINES DLM=";" DSD MISSOVER FIRSTOBS=2;
+12         	INFORMAT DATE DDMMYY10.;
+13         	INPUT NUM_CLIENT $ NUMERO_COMMANDE DATE MONTANT_DES_PRODUITS REMISE_SUR_PRODUITS  MONTANT_LIVRAISON  REMISE_SUR_LIVRAISON  MONTANT_TOTAL_PAYE;
+14
+15         	LABEL
+16         		 NUM_CLIENT           = "Numéro client"
+17         		 NUMERO_COMMANDE      = "Numéro de commande"
+18         		 DATE                 = "Date d'achat"
+19         		 MONTANT_DES_PRODUITS = "Montants des achats"
+20         		 REMISE_SUR_PRODUITS  = "Montant des remises sur le montant des achats"
+21         		 MONTANT_LIVRAISON    = "Montant de la livraison"
+22         	     REMISE_SUR_LIVRAISON = "Remise sur la livraison"
+23                  MONTANT_TOTAL_PAYE   = "Montant total payé";
+24         DATALINES;
+83         ;
+84         RUN;
+NOTE: DATA RESULT.COMMANDES
+
+NOTE: Processing inline DATALINES (58 lines)
+
+NOTE: The data set RESULT.COMMANDES has 57 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+85
+86                                  /* Visualisuation de la table commande */
+87
+88         *Commentaire :  On 11242 observation et 8 variables dans la table Commande. Toutes nos variables sont au bon format;
+89
+90
+91         TITLE "Visualisation des caractéristiques de la table COMMANDES";
+92         PROC CONTENTS DATA = RESULT.COMMANDES; RUN;
+NOTE: PROC CONTENTS data=RESULT.COMMANDES
+
+93         TITLE2 "Affichage des 10 premières observations.";
+94         PROC PRINT DATA    = RESULT.COMMANDES(OBS=10); RUN;
+NOTE: PROC PRINT data=RESULT.COMMANDES
+
+NOTE: PROC PRINT completed: 10 observations printed, 8 variables
+
+NOTE: There were 10 observations read from the data set RESULT.COMMANDES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         TITLE;
+97
+98
+99                    /* Affichage de valeurs manquantes en nombre et en pourcentage dans la table Commande */
+100
+101
+102
+103        PROC SQL;
+104          TITLE "Nombre de valeurs manquantes pour chaque variable de table COMMANDES";
+105          SELECT COUNT(*) AS n_obs,
+106                 SUM(NUM_CLIENT = " ")         	  AS nmiss_NUM_CLIENT,
+107                 SUM(NUMERO_COMMANDE = "")         AS nmiss_NUMERO_COMMANDE,
+108                 SUM(DATE = .) 					  AS nmiss_DATE,
+109                 SUM(MONTANT_DES_PRODUITS = .)    AS nmiss_MONTANT_DES_PRODUITS,
+110                 SUM(REMISE_SUR_PRODUITS = .)    AS nmiss_REMISE_SUR_PRODUITS,
+111        		 SUM(MONTANT_LIVRAISON = .)       AS nmiss_MONTANT_LIVRAISON,
+112        		 SUM(REMISE_SUR_LIVRAISON = .)    AS nmiss_REMISE_SUR_LIVRAISON,
+113        		 SUM(MONTANT_TOTAL_PAYE = .)      AS nmiss_MONTANT_TOTAL_PAYE
+114          FROM RESULT.COMMANDES;
+115        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+116
+117
+118
+119
+120        PROC SQL;
+121          TITLE "Pourcentage de valeurs manquantes pour chaque variable de table COMMANDES";
+122          SELECT COUNT(*) AS n_obs,
+123                 SUM(NUM_CLIENT = " ")/COUNT(*)*100                AS nmiss_NUM_CLIENT,
+124                 SUM(NUMERO_COMMANDE = "")/COUNT(*)*100            AS nmiss_NUMERO_COMMANDE,
+125                 SUM(DATE = .)/COUNT(*)*100 				       AS nmiss_DATE,
+126                 SUM(MONTANT_DES_PRODUITS = .)/COUNT(*)*100        AS nmiss_MONTANT_DES_PRODUITS,
+127        		 SUM(MONTANT_LIVRAISON = .)/COUNT(*)*100           AS nmiss_MONTANT_LIVRAISON,
+128        		 SUM(REMISE_SUR_LIVRAISON = .)/COUNT(*)*100        AS nmiss_REMISE_SUR_LIVRAISON,
+129        		 SUM(MONTANT_TOTAL_PAYE = .)/COUNT(*)*100          AS nmiss_MONTANT_TOTAL_PAYE
+130          FROM RESULT.COMMANDES;
+131        QUIT;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.

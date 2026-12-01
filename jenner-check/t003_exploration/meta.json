@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_exploration",
+  "source_file": "01_Exploration des données.sas",
+  "source_blob_sha": "18fa41082b11bd066e6e7100dd71c4f038714ccd",
+  "source_commit": "a3f27ce7fbf2ab80173c6d7e46b2f4a323aa9995",
+  "notes": "Audit steps (PROC FREQ, recode, PROC SQL audit, PROC TRANSPOSE, PROC MEANS output) unchanged; the CLIENTS/COMMANDES import steps run in autoexec on inline rows."
+}

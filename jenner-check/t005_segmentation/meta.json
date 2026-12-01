@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_segmentation",
+  "source_file": "03_Segmentation et export.sas",
+  "source_blob_sha": "e7c7d3a09bd43021883f020ca9611010036caeab",
+  "source_commit": "a3f27ce7fbf2ab80173c6d7e46b2f4a323aa9995",
+  "notes": "RFM indicators, PROC RANK/SUMMARY, segmentation DATA steps and PROC FREQ unchanged; PROC EXPORT to Excel not included; imports and the CLIENTS/COMMANDES join run in autoexec."
+}

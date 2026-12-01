@@ -1,0 +1,73 @@
+                                Visualisation des caractéristiques de la table COMMANDES                               1
+                                                                                   06:27 Tuesday, December 1, 2026
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        RESULT.COMMANDES       Observations          57
+                          Member Type          DATA                   Variables             8
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 06:27:17    Deleted Observations  0
+                          Last Modified        12/01/2026 06:27:17    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                        Filename           ././commandes.parquet
+                                        Release Created    1.5.131
+                                        Host Created       LINUX
+                                        Inode Number       9241509
+                                        Access Permission  rw-r--r--
+                                        File Size (bytes)  8798
+
+
+                                      Alphabetic List of Variables and Attributes
+
+  #    Variable                Type    Len    Format       Informat     Label
+
+  3    DATE                    Num       8    DDMMYY10.    DDMMYY10.    Date d'achat
+  4    MONTANT_DES_PRODUITS    Num       5    5.2                       Montants des achats
+  6    MONTANT_LIVRAISON       Num       5    5.2                       Montant de la livraison
+  8    MONTANT_TOTAL_PAYE      Num       5    5.2                       Montant total payé
+  2    NUMERO_COMMANDE         Char      6    $6.                       Numéro de commande
+  1    NUM_CLIENT              Char      9    $9.                       Numéro client
+  7    REMISE_SUR_LIVRAISON    Num       5    5.2                       Remise sur la livraison
+  5    REMISE_SUR_PRODUITS     Num       5    5.2                       Montant des remises sur le montant des achats
+
+
+                                Visualisation des caractéristiques de la table COMMANDES                               2
+                                                                                   06:27 Tuesday, December 1, 2026
+                                        Affichage des 10 premières observations.
+
+                                                      MONTANT_     REMISE_                  REMISE_     MONTANT_
+               NUM_         NUMERO_                     DES_        SUR_       MONTANT_       SUR_       TOTAL_
+        Obs    CLIENT       COMMANDE          DATE    PRODUITS    PRODUITS    LIVRAISON    LIVRAISON      PAYE
+
+          1    ID_100338     278637     11/01/2021      16.00         .          6.80          .          22.80
+          2    ID_100338     292562     05/03/2021      174.5         .         29.99          .          204.5
+          3    ID_100414     308262     05/06/2021      38.00         .          3.99          .          41.99
+          4    ID_100414     386335     07/07/2022      150.0         .         17.40        -17.4        150.0
+          5    ID_100414     395020     14/09/2022      30.00         .          8.99          .          38.99
+          6    ID_100415     305098     18/05/2021      149.0         .          6.80          .          155.8
+          7    ID_100497     284325     29/01/2021      25.00         .          3.49          .          28.49
+          8    ID_100497     343715     27/11/2021      199.0         .         22.00          .          221.0
+          9    ID_100580     387981     11/07/2022      35.00         .         25.98          .          60.98
+         10    ID_100580     391326     05/12/2022       8.00         .          4.20          .          12.20
+
+
+                          Nombre de valeurs manquantes pour chaque variable de table COMMANDES                         3
+                                                                                   06:27 Tuesday, December 1, 2026
+
+   n_obs  nmiss_NUM_CLIENT  nmiss_NUMERO_COMMANDE  nmiss_DATE  nmiss_MONTANT_DES_PRODUITS  nmiss_REMISE_SUR_PRODUITS  nmiss_MONTANT_LIVRAISON  nmiss_REMISE_SUR_LIVRAISON  nmiss_MONTANT_TOTAL_PAYE
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      57                 0                      0           0                           1                         48                        1                          54                         1
+
+                       Pourcentage de valeurs manquantes pour chaque variable de table COMMANDES                       4
+                                                                                   06:27 Tuesday, December 1, 2026
+
+   n_obs  nmiss_NUM_CLIENT  nmiss_NUMERO_COMMANDE  nmiss_DATE  nmiss_MONTANT_DES_PRODUITS  nmiss_MONTANT_LIVRAISON  nmiss_REMISE_SUR_LIVRAISON  nmiss_MONTANT_TOTAL_PAYE
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      57                 0                      0           0                    1.754386                 1.754386                    94.73684                  1.754386

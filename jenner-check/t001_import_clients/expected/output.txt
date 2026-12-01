@@ -1,0 +1,72 @@
+                                 Visualisation des caractéristiques de la table CLIENTS                                1
+                                                                                   06:27 Tuesday, December 1, 2026
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        RESULT.CLIENTS         Observations          30
+                          Member Type          DATA                   Variables             7
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 06:27:31    Deleted Observations  0
+                          Last Modified        12/01/2026 06:27:31    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                         Filename           ././clients.parquet
+                                         Release Created    1.5.131
+                                         Host Created       LINUX
+                                         Inode Number       9241509
+                                         Access Permission  rw-r--r--
+                                         File Size (bytes)  7002
+
+
+                                       Alphabetic List of Variables and Attributes
+
+            #    Variable                Type    Len    Format       Informat     Label
+
+            2    ACTIF                   Num       3    3.                        Client actif
+            4    A_ETE_PARRAINE          Char      3    $3.                       A été parrainé
+            3    DATE_CREATION_COMPTE    Num       8    DDMMYY10.    DDMMYY10.    Date de création de compte
+            6    DATE_NAISSANCE          Num       8    DDMMYY10.    DDMMYY10.    Date de naissance
+            5    GENRE                   Char      5    $5.                       Genre
+            7    INSCRIT_NL              Num       3    3.                        Inscrit Newsletter
+            1    NUM_CLIENT              Char      9    $9.                       Numéro client
+
+
+                                 Visualisation des caractéristiques de la table CLIENTS                                2
+                                                                                   06:27 Tuesday, December 1, 2026
+                                        Affichage des 10 premières observations.
+
+                                                   DATE_
+                        NUM_                   CREATION_     A_ETE_                   DATE_    INSCRIT_
+                 Obs    CLIENT       ACTIF        COMPTE    PARRAINE    GENRE     NAISSANCE       NL
+
+                   1    ID_100338       1     03/03/2016      NON       Homme    01/01/1973         0
+                   2    ID_100414       1     04/03/2016      OUI       Homme    02/03/1969         1
+                   3    ID_100415       1     04/03/2016      OUI       Homme    11/08/1957         1
+                   4    ID_100497       1     05/03/2016      OUI       Femme    09/12/1969         0
+                   5    ID_100580       1     06/03/2016      OUI       Homme    28/11/1971         1
+                   6    ID_100855       1     12/03/2016      NON       Homme    09/07/1969         1
+                   7    ID_101053       1     13/03/2016      OUI       Femme             .         1
+                   8    ID_101520       1     13/03/2016      OUI       Femme    25/03/1956         1
+                   9    ID_101708       1     14/03/2016      NON       Homme    24/04/1961         0
+                  10    ID_101800       0     14/03/2016      OUI       Femme    20/02/1977         0
+
+
+                           Nombre de valeurs manquantes pour chaque variable de table CLIENTS                          3
+                                                                                   06:27 Tuesday, December 1, 2026
+
+   n_obs  nmiss_NUM_CLIENT  nmiss_ACTIF  nmiss_DATE_CREATION_COMPTE  nmiss_GENRE  nmiss_A_ETE_PARRAINE  nmiss_DATE_NAISSANCE  nmiss_INSCRIT_NL
+----------------------------------------------------------------------------------------------------------------------------------------------
+      30                 0            0                           0            0                     1                     1                 0
+
+                        Pourcentage de valeurs manquantes pour chaque variable de table CLIENTS                        4
+                                                                                   06:27 Tuesday, December 1, 2026
+
+   n_obs  nmiss_NUM_CLIENT  nmiss_ACTIF  nmiss_DATE_CREATION_COMPTE  nmiss_GENRE  nmiss_A_ETE_PARRAINE  nmiss_DATE_NAISSANCE  nmiss_INSCRIT_NL
+----------------------------------------------------------------------------------------------------------------------------------------------
+      30                 0            0                           0            0              3.333333              3.333333                 0

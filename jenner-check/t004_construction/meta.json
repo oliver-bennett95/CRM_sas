@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_construction",
+  "source_file": "02_Construction de variables.sas",
+  "source_blob_sha": "a98711a2ee5e0d0ea2083fed4637e9d66d18050f",
+  "source_commit": "a3f27ce7fbf2ab80173c6d7e46b2f4a323aa9995",
+  "notes": "Join and feature engineering (age, seniority, bands) and PROC FREQ unchanged; imports run in autoexec on inline rows."
+}

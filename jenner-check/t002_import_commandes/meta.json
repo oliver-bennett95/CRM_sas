@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_import_commandes",
+  "source_file": "00_Imporation et première visualisation.sas",
+  "source_blob_sha": "ff599f204d0f26edb5239047a8d6116d51ed7ffc",
+  "source_commit": "a3f27ce7fbf2ab80173c6d7e46b2f4a323aa9995",
+  "notes": "COMMANDES import (INFILE swapped for inline rows from commandes.csv, the orders of 30 clients), PROC CONTENTS/PRINT and the missing-value SQL counts."
+}

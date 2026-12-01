@@ -1,0 +1,115 @@
+                                                   The Jenner System               06:27 Tuesday, December 1, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                    A été parrainé
+
+                                                                    Cumulative    Cumulative
+                        A_ETE_PARRAINE    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        NON                       7     24.14            7        24.14
+                        OUI                      22     75.86           29       100.00
+
+                                                 Frequency Missing = 1
+
+                                                         Genre
+
+                                                                Cumulative    Cumulative
+                             GENRE    Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Femme           22     73.33           22        73.33
+                             Homme            8     26.67           30       100.00
+
+                                                      Client actif
+
+                                                                Cumulative    Cumulative
+                             ACTIF    Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             0                1      3.33            1         3.33
+                             1               29     96.67           30       100.00
+
+                                                  Inscrit Newsletter
+
+                                                                  Cumulative    Cumulative
+                          INSCRIT_NL    Frequency    Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          0                     6     20.00            6        20.00
+                          1                    24     80.00           30       100.00
+
+                                                   The Jenner System               06:27 Tuesday, December 1, 2026     2
+
+                                       Obs    INDICATEUR                  VALEUR
+
+                                         1    NB_CLIENT                       30
+                                         2    NB_ACTIF                        29
+                                         3    NB_INSCRIT_NL                   24
+                                         4    NB_PARRAINAGE                   22
+                                         5    NB_NON_PARRAINAGE                7
+                                         6    NB_INC_PARRAINAGE                1
+                                         7    NB_FEMME                        22
+                                         8    NB_HOMME                         8
+                                         9    MIN_DATE_CREATION_COMPTE     20516
+                                        10    MAX_DATE_CREATION_COMPTE     20539
+                                        11    MIN_DATE_NAISSANCE           -6168
+                                        12    MAX_DATE_NAISSANCE           18085
+
+
+                                                   The Jenner System               06:27 Tuesday, December 1, 2026     3
+
+                                                  The MEANS Procedure
+
+   Variable              Label                                           N          Mean       Std Dev       Minimum
+   -----------------------------------------------------------------------------------------------------------------
+   MONTANT_DES_PRODUITS  Montants des achats                            56         78.48         77.68          8.00
+   REMISE_SUR_PRODUITS   Montant des remises sur le montant des achats   9        -16.73          6.68        -25.00
+   MONTANT_LIVRAISON     Montant de la livraison                        56         10.84          9.15          3.49
+   REMISE_SUR_LIVRAISON  Remise sur la livraison                         3         -9.33          7.24        -17.40
+   MONTANT_TOTAL_PAYE    Montant total payé                             56         86.13         82.35         12.20
+   DATE                  Date d'achat                                   57      22626.79        219.87      22288.00
+   -----------------------------------------------------------------------------------------------------------------
+
+                   Variable              Label                                               Maximum
+                   ---------------------------------------------------------------------------------
+                   MONTANT_DES_PRODUITS  Montants des achats                                  440.00
+                   REMISE_SUR_PRODUITS   Montant des remises sur le montant des achats         -4.28
+                   MONTANT_LIVRAISON     Montant de la livraison                               45.49
+                   REMISE_SUR_LIVRAISON  Remise sur la livraison                               -3.39
+                   MONTANT_TOTAL_PAYE    Montant total payé                                   485.49
+                   DATE                  Date d'achat                                       22990.00
+                   ---------------------------------------------------------------------------------
+
+
+                                                   The Jenner System               06:27 Tuesday, December 1, 2026     4
+
+                                     Obs    INDICATEUR                   VALEUR
+
+                                       1    NMISS_MONTANT                        1
+                                       2    NMISS_REMISE_PRODUITS               48
+                                       3    NMISS_LIVRAISON                      1
+                                       4    NMISS_REMISE_LIVRAISON              54
+                                       5    NMISS_TOTAL                          1
+                                       6    NMISS_DATE_COMMANDE                  0
+                                       7    MIN_MONTANT                          8
+                                       8    MIN_REMISE_PRODUITS                -25
+                                       9    MIN_LIVRAISON             3.4899999946
+                                      10    MIN_REMISE_LIVRAISON      -17.39999998
+                                      11    MIN_TOTAL                 12.199999988
+                                      12    MIN_DATE_COMMANDE                22288
+                                      13    MAX_MONTANT                        440
+                                      14    MAX_REMISE_PRODUITS       -4.279999986
+                                      15    MAX_LIVRAISON              45.48999989
+                                      16    MAX_REMISE_LIVRAISON      -3.389999993
+                                      17    MAX_TOTAL                 485.48999977
+                                      18    MAX_DATE_COMMANDE                22990
+                                      19    MED_MONTANT                         60
+                                      20    MED_REMISE_PRODUITS                -20
+                                      21    MED_LIVRAISON              7.599999994
+                                      22    MED_REMISE_LIVRAISON      -7.199999988
+                                      23    MED_TOTAL                 67.919999957
+                                      24    DATE                             22607
+                                      25    MEAN_MONTANT              78.475892855
+                                      26    MEAN_REMISE_PRODUITS      -16.72555555
+                                      27    MEAN_LIVRAISON            10.844285701
+                                      28    MEAN_REMISE_LIVRAISON     -9.329999986
+                                      29    MEAN_TOTAL                 86.13232135
+
